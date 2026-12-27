@@ -133,12 +133,17 @@ section{padding:84px 0}
 .hero-offer .o-cap{display:inline-block;margin-top:8px;background:#f7eac3;color:#5f4300;font-weight:900;font-size:15.5px;padding:6px 16px;border-radius:999px}
 .hero-chips{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px;padding:0}
 .hero-chips li{background:rgba(255,248,220,.75);border:2px solid rgba(46,34,3,.55);border-radius:999px;font-weight:900;font-size:14.5px;padding:6px 16px;line-height:1.5}
-.hero .cta-note{color:rgba(42,31,2,.92);text-align:left}
+.hero .cta-note{color:rgba(42,31,2,.95);text-align:left;font-size:17.5px;font-weight:900;margin-top:16px}
 .scroll-cue{
-  display:flex;flex-direction:column;align-items:center;gap:2px;width:max-content;max-width:100%;
-  margin:34px auto 0;color:#2e2203;text-decoration:none;font-weight:900;font-size:15.5px;line-height:1.6;text-align:center;
+  display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:100%;
+  margin:44px auto 0;color:#2e2203;text-decoration:none;font-weight:900;
+  font-size:clamp(17px,2.2vw,21px);line-height:1.5;text-align:center;
+  background:rgba(255,248,220,.95);border:3px solid #2e2203;border-radius:999px;
+  padding:15px 32px;box-shadow:6px 6px 0 rgba(46,34,3,.85);
+  transition:transform .15s ease,box-shadow .15s ease;
 }
-.scroll-cue .cue-arrow{font-size:24px;line-height:1;animation:cueBounce 1.8s ease-in-out infinite}
+.scroll-cue:hover{transform:translateY(-2px);box-shadow:8px 8px 0 rgba(46,34,3,.85)}
+.scroll-cue .cue-arrow{font-size:28px;line-height:1;animation:cueBounce 1.8s ease-in-out infinite}
 @keyframes cueBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 .hero-band{
   position:relative;z-index:1;margin-top:30px;background:#2e2203;color:#f2c94c;overflow:hidden;
@@ -326,6 +331,43 @@ footer .f-name{font-family:"Shippori Mincho B1",serif;font-weight:800;color:var(
 }
 .sticky-cta .cta-btn{width:100%;padding:16px 18px;font-size:17px;min-height:60px}
 @media(min-width:880px){.sticky-cta{display:none}}
+/* ===== PC最適化：全体を画面中央の構図にそろえる ===== */
+@media(min-width:1024px){
+  .wrap{max-width:1180px;padding:0 32px}
+  .sec-lead{max-width:780px}
+  .check-card{max-width:800px}
+  .profile-grid{max-width:880px}
+  .price-card,.details,.contract,.faq{max-width:820px}
+  .sub-grid{max-width:960px}
+  /* ヒーロー：文字カラムと扉を、中央寄せの1つの構図として配置 */
+  .hero{padding-top:68px}
+  .hero-inner{max-width:620px}
+  .hero-door{right:-30px;top:30px;width:380px;opacity:.95}
+  .hero-ghost{bottom:72px}
+  .hero-spark.s1{right:38%;top:60px}
+  .hero-spark.s2{right:45%;top:180px}
+  .hero h1{font-size:72px}
+  .hero-sub{font-size:19.5px;max-width:32em}
+  .transform,.hero-offer{max-width:620px}
+  .hero .cta-btn{font-size:20px;padding:22px 42px}
+  .scroll-cue{margin-top:48px}
+}
+@media(min-width:1280px){
+  .hero-inner{max-width:680px}
+  /* 扉を画面右端ではなく、中央コンテンツ（1180px）の右端にそろえる */
+  .hero-door{right:max(8px,calc(50% - 592px));top:36px;width:470px}
+  .hero-ghost{left:max(-10px,calc(50% - 612px));font-size:300px}
+  .hero::before{
+    background:repeating-conic-gradient(from -18deg at calc(50% + 470px) 6%,rgba(255,248,220,.9) 0deg 5deg,transparent 5deg 14deg);
+    -webkit-mask-image:radial-gradient(640px 520px at calc(50% + 470px) 6%,#000 0%,transparent 72%);
+    mask-image:radial-gradient(640px 520px at calc(50% + 470px) 6%,#000 0%,transparent 72%);
+  }
+  .hero-spark.s1{right:calc(50% - 330px);top:72px}
+  .hero-spark.s2{right:calc(50% - 160px);top:190px}
+  .hero h1{font-size:82px}
+  .hero-sub{font-size:20px;max-width:34em}
+  .transform,.hero-offer{max-width:660px}
+}
 /* ===== スマホ最適化 ===== */
 img{height:auto}
 .sec-title,.final .big{text-wrap:balance}
@@ -356,8 +398,9 @@ img{height:auto}
   .hero-offer .o-cap{font-size:14.5px;padding:6px 13px;line-height:1.6}
   .hero-chips{gap:8px;margin-bottom:22px}
   .hero-chips li{font-size:13.5px;padding:5px 13px}
-  .hero .cta-note{text-align:center}
-  .scroll-cue{margin-top:28px;font-size:15px}
+  .hero .cta-note{text-align:center;font-size:16px}
+  .scroll-cue{margin-top:34px;font-size:16.5px;padding:13px 20px;gap:8px}
+  .scroll-cue .cue-arrow{font-size:24px}
   .hero-band span{font-size:15px}
   /* trust */
   .trust{padding:28px 0}
@@ -413,7 +456,7 @@ img{height:auto}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{transform:none;transition:none}
-  .cta-btn{transition:none}
+  .cta-btn,.scroll-cue{transition:none}
   .hero-spark,.scroll-cue .cue-arrow,.hero-band .band-track{animation:none}
 }
 </style>
